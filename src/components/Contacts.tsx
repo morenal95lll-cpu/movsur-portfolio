@@ -1,8 +1,38 @@
+"use client";
+
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+
+gsap.registerPlugin(ScrollTrigger);
+
 export default function Contacts() {
+  const container = useRef<HTMLElement>(null);
+
+  useGSAP(() => {
+    gsap.fromTo(
+      ".contacts-anim",
+      { y: 50, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 1.2,
+        stagger: 0.2,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: container.current,
+          start: "top 75%",
+          toggleActions: "play none none reverse",
+        },
+      }
+    );
+  }, { scope: container });
+
   return (
-    <section id="contacts" className="min-h-screen flex flex-col items-center justify-center p-8 sm:p-20 bg-background text-foreground">
-      <h2 className="text-3xl sm:text-5xl font-bold mb-8 text-center">Get in Touch</h2>
-      <div className="max-w-md w-full bg-white dark:bg-black p-8 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
+    <section ref={container} id="contacts" className="min-h-screen flex flex-col items-center justify-center p-8 sm:p-20 bg-background text-foreground overflow-hidden">
+      <h2 className="contacts-anim text-3xl sm:text-5xl font-bold mb-8 text-center opacity-0">Get in Touch</h2>
+      <div className="contacts-anim max-w-md w-full bg-white dark:bg-black p-8 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm opacity-0">
         <form className="flex flex-col gap-6">
           <div className="flex flex-col gap-2">
             <label htmlFor="name" className="text-sm font-medium">Name</label>
